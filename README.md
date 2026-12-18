@@ -43,26 +43,6 @@ with `0`: data is only written to disk at that point.
 python -m unittest discover -s tests -t . -v
 ```
 
-## Example usage
-
-```
-==== Library Menu ====
-...
-Choose an option: 5
-Book ID: B003
-Member ID: M002
-Loan recorded on 2026-12-18.
-
-Choose an option: 7
-B002 -> M001, since 2026-12-01 (still out) (17 days)
-B003 -> M002, since 2026-12-18 (still out) (0 days)
-
-Choose an option: 5
-Book ID: B002
-Member ID: M003
-Error: 'Clean Code' is already checked out.
-```
-
 ## Project structure
 
 ```
@@ -85,20 +65,3 @@ library_system/
 └── README.md
 ```
 
-## Data files
-
-| File          | Columns                                                |
-|---------------|--------------------------------------------------------|
-| `books.csv`   | `book_id, title, author, year, available`              |
-| `members.csv` | `member_id, name, email, borrowed_ids`                 |
-| `loans.csv`   | `book_id, member_id, loan_date, return_date`           |
-
-- `available` is `True` or `False`.
-- `borrowed_ids` lists book IDs separated by semicolons, for example `B001;B004`.
-- Dates use the `YYYY-MM-DD` format. An empty `return_date` means the book is
-  still out.
-
-## Limits
-
-- A member may borrow at most 3 books at a time.
-- The program does not yet support deleting records or fines for late returns.
